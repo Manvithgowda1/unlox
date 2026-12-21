@@ -76,7 +76,10 @@ def run_cnn_project():
 
     # ---- Step 2: Preprocess ------------------------------------------------
     # ToTensor scales pixels from 0-255 to 0-1 and adds a channel dimension.
-    print("\nSTEP 2: PREPROCESSING DONE ->", x_train.shape, x_test.shape)
+    train_tensor_shape = (len(train_full), *train_full[0][0].shape)
+    test_tensor_shape = (len(test_dataset), *test_dataset[0][0].shape)
+    print("\nSTEP 2: PREPROCESSING DONE ->",
+          train_tensor_shape, test_tensor_shape)
 
     # ---- Step 3: Build and train the CNN -----------------------------------
     class MNISTCNN(nn.Module):
@@ -180,14 +183,14 @@ def run_cnn_project():
 
     # Training vs validation curves
     fig, ax = plt.subplots(1, 2, figsize=(10, 4))
-    ax[0].plot(history.history["accuracy"], marker="o", label="Training")
-    ax[0].plot(history.history["val_accuracy"], marker="o", label="Validation")
+    ax[0].plot(history["accuracy"], marker="o", label="Training")
+    ax[0].plot(history["val_accuracy"], marker="o", label="Validation")
     ax[0].set_title("Accuracy per Epoch")
     ax[0].set_xlabel("Epoch")
     ax[0].set_ylabel("Accuracy")
     ax[0].legend()
-    ax[1].plot(history.history["loss"], marker="o", label="Training")
-    ax[1].plot(history.history["val_loss"], marker="o", label="Validation")
+    ax[1].plot(history["loss"], marker="o", label="Training")
+    ax[1].plot(history["val_loss"], marker="o", label="Validation")
     ax[1].set_title("Loss per Epoch")
     ax[1].set_xlabel("Epoch")
     ax[1].set_ylabel("Loss")
@@ -252,7 +255,7 @@ def run_cnn_project():
         worst = np.unravel_index(np.argmax(cm - np.diag(np.diag(cm))), cm.shape)
         print(f"Its most common mistake was reading a {worst[0]} as a {worst[1]} "
               f"({cm[worst]} times). Messy or unusual handwriting causes most errors.")
-    gap = history.history["accuracy"][-1] - history.history["val_accuracy"][-1]
+    gap = history["accuracy"][-1] - history["val_accuracy"][-1]
     print(f"Training vs validation accuracy gap: {gap:.4f} "
           "(a small gap means the model is not badly overfitting).")
     print(f"\nFigures for your PDF report are saved in the folder '{FIG_DIR}'.")

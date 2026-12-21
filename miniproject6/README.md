@@ -42,13 +42,13 @@ The network uses:
 5. `Flatten`
 6. `Dropout`: 0.3
 7. Dense layer: 64 units, ReLU
-8. Dense output layer: 10 units, softmax
+8. Dense output layer: 10 class logits (converted to class predictions)
 
-The original implementation uses Adam, sparse categorical cross-entropy, a batch size of 128, 5 epochs, and a 10% validation split.
+The project uses Adam, cross-entropy loss, a batch size of 128, 5 epochs, and a 10% validation split. The CNN is implemented with PyTorch.
 
 ### Generated Report Figures
 
-When the CNN runs successfully, it saves the following files under `report_figures/`:
+The completed run saved these files under `report_figures/`:
 
 1. `01_sample_images.png`
 2. `02_model_summary.png`
@@ -57,20 +57,22 @@ When the CNN runs successfully, it saves the following files under `report_figur
 5. `05_correct_predictions.png`
 6. `06_incorrect_predictions.png`
 
-### Execution Result
+### Execution Results
 
-The CNN could not complete in this Windows environment because the native TensorFlow and PyTorch DLLs are blocked by the Windows Application Control policy.
+The script was run successfully using PyTorch in the project virtual environment for 5 epochs.
 
-Observed run error:
+- Training images: 60,000
+- Test images: 10,000
+- Final training accuracy: **98.68%**
+- Final validation accuracy: **98.50%**
+- Test accuracy: **98.90%**
+- Test loss: **0.0327**
+- Correct test predictions: **9,890**
+- Incorrect test predictions: **110**
+- Training/validation accuracy gap: **0.0018**
+- Most frequent confusion: digit **9** classified as **4** (13 cases)
 
-```text
-ImportError: DLL load failed while importing _pywrap_tf2:
-An Application Control policy has blocked this file.
-```
-
-The PyTorch fallback was also attempted, but its native `_C` DLL was blocked with the same policy error. Therefore, no verified test accuracy, test loss, confusion matrix, or prediction figures could be generated in this environment.
-
-The script remains ready to run on a machine where TensorFlow or PyTorch native libraries are permitted.
+All six figures listed above were verified in `report_figures/`. They can be used as report screenshots; omit the figures folder from submission if the submission rules permit only the Python script and PDF.
 
 ## Part B: Student Marks & Grade Calculator
 
@@ -133,15 +135,13 @@ The server was stopped after verification.
 
 ## Installation
 
-```powershell
-python -m pip install numpy matplotlib scikit-learn streamlit
-python -m pip install tensorflow
-```
-
-If TensorFlow cannot run due to system policy, use PyTorch:
+Create and activate a virtual environment, then install the dependencies:
 
 ```powershell
-python -m pip install torch torchvision
+cd C:\Users\manvi\OneDrive\Desktop\unlox\miniproject6
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install numpy matplotlib scikit-learn streamlit torch torchvision
 ```
 
 ## Running the Project
@@ -151,14 +151,14 @@ Run CNN training:
 ```powershell
 cd C:\Users\manvi\OneDrive\Desktop\unlox\miniproject6
 $env:MPLBACKEND="Agg"
-python .\Manvith_gowda_CNN_Streamlit_Project.py
+.\.venv\Scripts\python.exe .\Manvith_gowda_CNN_Streamlit_Project.py
 ```
 
 Run the Streamlit app:
 
 ```powershell
 cd C:\Users\manvi\OneDrive\Desktop\unlox\miniproject6
-python -m streamlit run .\Manvith_gowda_CNN_Streamlit_Project.py
+.\.venv\Scripts\python.exe -m streamlit run .\Manvith_gowda_CNN_Streamlit_Project.py
 ```
 
 Open `http://localhost:8501` in a browser.
@@ -167,4 +167,5 @@ Open `http://localhost:8501` in a browser.
 
 - `Manvith_gowda_CNN_Streamlit_Project.py`: CNN and Streamlit implementation
 - `README.md`: setup, behavior, and execution status
-- `report_figures/`: CNN training and prediction charts generated on a permitted runtime
+- `report_figures/`: generated CNN training and prediction charts
+- `.venv/`: local Python virtual environment (do not submit)
