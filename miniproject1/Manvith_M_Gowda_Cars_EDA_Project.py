@@ -121,8 +121,6 @@ cleaning_log.append(f"Corrected brand labels {brand_fix} "
 # 4.3 Remove exact duplicate listings
 df = df.drop_duplicates().reset_index(drop=True)
 cleaning_log.append(f"Dropped {duplicates_before} exact duplicate rows.")
-
-# 4.4 Remove implausible odometer readings (data-entry errors)
 mask_bad_km = (df["KM_Driven"] < 100) & ((REFERENCE_YEAR - df["Year"]) >= 2)
 bad_km_removed = int(mask_bad_km.sum())
 df = df[~mask_bad_km].reset_index(drop=True)
